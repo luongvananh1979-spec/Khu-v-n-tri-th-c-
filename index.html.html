@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vườn Tri Thức 1D</title>
+<style>
+:root{--green:#287a45;--mint:#e9f8dc;--blue:#168bd2;--gold:#ffbf32;--ink:#263b2c;--paper:#fffdf2;--shadow:0 8px 0 #245d3c22,0 12px 28px #21452b18}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#bfeeff 0,#e6f9e5 42%,#d5f3b9 100%);min-height:100vh}
+header{padding:18px 20px 12px;text-align:center;background:linear-gradient(180deg,#c5f0ff,#e9f9df);border-bottom:5px solid #d6ad68}
+h1{margin:0;color:#277d43;font-size:clamp(28px,5vw,46px);text-shadow:0 2px #fff}header p{margin:5px 0;color:#416b47;font-weight:700}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px}
+button,.btn{border:0;border-radius:16px;padding:11px 17px;font-weight:800;font-size:15px;cursor:pointer;background:#fff;color:#275c3b;box-shadow:0 4px 0 #00000018}
+button.primary{background:#ffad18;color:#fff;box-shadow:0 5px 0 #cf7900}button.active{background:#287a45;color:white}button.blue{background:#168bd2;color:white}button.danger{background:#ffe7e2;color:#a63d2b}
+main{max-width:1100px;margin:auto;padding:8px 18px 40px}.panel{background:#fffef5;border:3px solid #fff;border-radius:26px;padding:20px;box-shadow:var(--shadow);margin:10px 0}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#fff;border:2px solid #e4f1d8;border-radius:20px;padding:18px;text-align:center;box-shadow:0 5px 0 #c5dfb8;cursor:pointer}.tile .emoji{font-size:42px}.tile h3{margin:8px 0 4px;color:#287a45}.muted{color:#67806c;font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}label{display:block;font-weight:800;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:2px solid #cfe5c7;border-radius:12px;font:inherit;background:white;color:#263b2c}textarea{min-height:75px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{padding:14px;background:#eff9e9;border-radius:16px;text-align:center}.stat b{display:block;font-size:27px;color:#277d43}.qcard{max-width:760px;margin:15px auto;text-align:center;padding:25px;background:#fffef5;border-radius:28px;box-shadow:var(--shadow)}.qtext{font-size:clamp(22px,4vw,34px);font-weight:900;color:#543a08;margin:15px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.answer{background:#e9f6ff;color:#145b8d;border:3px solid #91d3f5;border-radius:18px;padding:17px;font-size:20px;min-height:65px}.answer:disabled{opacity:.75}.feedback{font-size:21px;font-weight:900;min-height:32px}.progress{height:12px;border-radius:20px;background:#e3eadf;overflow:hidden}.progress span{display:block;height:100%;background:#43ad61;width:0}.small{font-size:12px}.pill{display:inline-block;background:#edf8e8;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800;color:#347144}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;background:white}th,td{padding:10px;border-bottom:1px solid #e5eee1;text-align:left;font-size:14px}th{background:#eff8e9;color:#315d38}.notice{background:#fff6d9;border-left:5px solid #ffbd37;padding:12px;border-radius:10px;font-size:14px}.previewimg{max-width:190px;max-height:140px;object-fit:contain;border-radius:14px}.foot{text-align:center;color:#57785c;font-size:12px;margin-top:25px}
+@media(max-width:600px){.panel{padding:14px}.answers{grid-template-columns:1fr}.qcard{padding:16px}.row>*{flex-basis:100%}.row .fit{flex:1}}
+</style>
+</head>
+<body>
+<header><h1>🌼 VƯỜN TRI THỨC 1D 🌼</h1><p>Học vui mỗi ngày · Khám phá · Tỏa sáng</p><span class="pill">TRƯỜNG TIỂU HỌC QUỐC TUẤN</span></header>
+<nav>
+<button class="active" data-tab="home" onclick="tab('home',this)">🏡 Trang chủ</button>
+<button data-tab="play" onclick="tab('play',this)">🎮 Học sinh chơi</button>
+<button data-tab="admin" onclick="tab('admin',this)">🌷 Giáo viên quản trị</button>
+<button data-tab="report" onclick="tab('report',this)">📊 Kết quả</button>
+</nav>
+<main>
+<section id="home" class="panel">
+<h2>🌳 Chào mừng đến với khu vườn lớp 1D!</h2>
+<p>Chọn một khu vườn để bắt đầu học tập. Giáo viên có thể tự tạo bài học, thay câu hỏi, hình ảnh và âm thanh ở mục Quản trị.</p>
+<div class="grid">
+<div class="tile" onclick="tab('play')"><div class="emoji">📚</div><h3>Vườn Tiếng Việt</h3><p class="muted">Âm, vần, tiếng, từ và đọc hiểu</p></div>
+<div class="tile" onclick="tab('play')"><div class="emoji">🔢</div><h3>Đảo Toán học</h3><p class="muted">Nhận biết số và luyện phép tính</p></div>
+<div class="tile" onclick="tab('admin')"><div class="emoji">🧑‍🏫</div><h3>Góc cô giáo</h3><p class="muted">Tạo bài học và quản lý câu hỏi</p></div>
+<div class="tile" onclick="tab('report')"><div class="emoji">🏆</div><h3>Bảng hoa thành tích</h3><p class="muted">Theo dõi kết quả luyện tập</p></div>
+</div>
+<div class="notice" style="margin-top:18px"><b>Lưu ý về phiên bản đầu tiên:</b> Đây là bản chạy độc lập trên trình duyệt, có thể dùng khi không có mạng sau khi tải tệp về máy. Dữ liệu được lưu trên thiết bị đang sử dụng. Có chức năng xuất/nhập bản sao lưu để chuyển dữ liệu giữa các máy. Đồng bộ trực tuyến tự động cần kết nối cơ sở dữ liệu và sẽ được bổ sung ở giai đoạn tiếp theo.</div>
+</section>
+
+<section id="play" class="panel hidden">
+<h2>🎮 Góc vui học của học sinh</h2>
+<div class="row">
+<div><label>Họ tên học sinh</label><input id="student" placeholder="Ví dụ: Nguyễn Minh An"></div>
+<div><label>Lớp</label><input id="className" value="1D"></div>
+</div>
+<label>Chọn bài học</label><select id="lessonSelect" onchange="renderLessonInfo()"></select>
+<div id="lessonInfo" class="notice" style="margin-top:10px"></div>
+<div class="row" style="margin-top:15px"><button class="primary" onclick="startGame()">🌟 Bắt đầu chơi</button><button onclick="tab('home')">Về vườn</button></div>
+<div id="gameArea" class="hidden">
+<div class="row"><div><b id="gameTitle"></b><p class="muted" id="gameMeta"></p></div><div class="fit"><span class="pill" id="scoreLabel">⭐ 0</span></div></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="qcard">
+<div class="muted" id="qCounter"></div>
+<img id="questionImage" class="previewimg hidden" alt="Hình minh họa"/>
+<div class="qtext" id="questionText"></div>
+<button class="blue" id="audioButton" onclick="playAudio()">🔊 Nghe câu hỏi / từ mẫu</button>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<button class="primary hidden" id="nextButton" onclick="nextQuestion()">Câu tiếp theo ➜</button>
+</div>
+</div>
+</section>
+
+<section id="admin" class="panel hidden">
+<h2>🌷 Góc quản trị của giáo viên</h2>
+<div class="notice">Cô có thể tạo bài học mới, sửa nội dung, thêm câu hỏi, hình ảnh và âm thanh. Mỗi câu hỏi có 2–4 lựa chọn; đáp án đúng được lưu riêng.</div>
+<div class="row">
+<div><label>Tên bài học</label><input id="lessonTitle" placeholder="Ví dụ: Ôn tập vần an - at"></div>
+<div><label>Môn học</label><select id="subject"><option>Tiếng Việt</option><option>Toán</option><option>Kỹ năng sống</option></select></div>
+</div>
+<div class="row">
+<div><label>Trò chơi</label><select id="gameType"><option value="choice">🌱 Chọn đáp án đúng</option><option value="listen">🔊 Nghe và chọn</option><option value="math">🔢 Thử thách Toán</option></select></div>
+<div><label>Mô tả bài học</label><input id="lessonDesc" placeholder="Mục tiêu hoặc hướng dẫn ngắn"></div>
+</div>
+<hr style="border:0;border-top:1px solid #e5eddf;margin:20px 0">
+<h3>➕ Thêm câu hỏi</h3>
+<label>Nội dung câu hỏi</label><textarea id="qPrompt" placeholder="Nhập câu hỏi..."></textarea>
+<div class="row">
+<div><label>Đáp án A</label><input id="opt0" placeholder="Lựa chọn A"></div><div><label>Đáp án B</label><input id="opt1" placeholder="Lựa chọn B"></div>
+</div>
+<div class="row">
+<div><label>Đáp án C (không bắt buộc)</label><input id="opt2" placeholder="Lựa chọn C"></div><div><label>Đáp án D (không bắt buộc)</label><input id="opt3" placeholder="Lựa chọn D"></div>
+</div>
+<div class="row">
+<div><label>Đáp án đúng</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+<div><label>Giải thích / lời khen khi trả lời đúng</label><input id="explain" placeholder="Giỏi lắm! Con đã chọn đúng."></div>
+</div>
+<div class="row">
+<div><label>Hình minh họa (tùy chọn)</label><input id="qImage" type="file" accept="image/*"></div>
+<div><label>Âm thanh câu hỏi / từ mẫu (tùy chọn)</label><input id="qAudio" type="file" accept="audio/*"></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="blue" onclick="addQuestion()">➕ Thêm câu hỏi vào bài</button><button onclick="clearQuestionForm()">Xóa ô nhập</button></div>
+<div id="draftQuestions"></div>
+<div class="row" style="margin-top:18px"><button class="primary" onclick="saveLesson()">💾 Lưu bài học</button><button onclick="resetLessonForm()">Bài học mới</button></div>
+<hr style="border:0;border-top:1px solid #e5eddf;margin:20px 0">
+<h3>📚 Kho bài học</h3><div id="lessonLibrary"></div>
+<hr style="border:0;border-top:1px solid #e5eddf;margin:20px 0">
+<h3>👧 Danh sách học sinh</h3>
+<div class="row"><div><input id="newStudent" placeholder="Nhập tên học sinh"></div><div class="fit"><button class="blue" onclick="addStudent()">Thêm học sinh</button></div></div>
+<div id="studentList"></div>
+<hr style="border:0;border-top:1px solid #e5eddf;margin:20px 0">
+<h3>💾 Sao lưu và chuyển dữ liệu</h3>
+<div class="row"><button onclick="exportData()">⬇ Xuất dữ liệu JSON</button><label class="fit">Nhập bản sao lưu<input id="importFile" type="file" accept=".json,application/json" onchange="importData(event)"></label></div>
+<p class="muted">Hãy xuất bản sao lưu định kỳ. Khi chuyển sang máy khác, mở trang này và nhập tệp JSON.</p>
+</section>
+
+<section id="report" class="panel hidden">
+<h2>📊 Bảng hoa thành tích lớp 1D</h2>
+<div class="stats" id="stats"></div>
+<div class="row" style="margin:15px 0"><div><label>Lọc theo bài học</label><select id="reportFilter" onchange="renderReports()"></select></div><div class="fit"><button onclick="exportCSV()">⬇ Xuất báo cáo CSV</button></div></div>
+<div class="tablewrap" id="reportTable"></div>
+<p class="muted">Báo cáo chỉ ghi nhận lượt chơi hoàn thành trên thiết bị này. Cần nhập bản sao lưu để chuyển kết quả sang thiết bị khác.</p>
+</section>
+<div class="foot">🌼 VƯỜN TRI THỨC 1D · Phiên bản thử nghiệm 1.0 · Học vui mỗi ngày!</div>
+</main>
+<script>
+const KEY='vuonTriThuc1D_v1';
+const starter={
+ students:[],
+ lessons:[
+ {id:'tv01',title:'Tiếng Việt – Nhận diện từ',subject:'Tiếng Việt',type:'listen',desc:'Nghe, quan sát và chọn từ phù hợp.',questions:[
+ {prompt:'Từ nào chỉ màu sắc của chiếc lá?',options:['xanh','bàn','chạy','mèo'],correct:0,explain:'Chính xác! Lá thường có màu xanh.'},
+ {prompt:'Tiếng nào bắt đầu bằng âm m?',options:['cá','mẹ','lá','bàn'],correct:1,explain:'Giỏi lắm! Mẹ bắt đầu bằng âm m.'},
+ {prompt:'Chọn từ chỉ hoạt động.',options:['đẹp','đỏ','chạy','bông'],correct:2,explain:'Đúng rồi! Chạy là từ chỉ hoạt động.'}
+ ]},
+ {id:'to01',title:'Toán – Những con số vui vẻ',subject:'Toán',type:'math',desc:'Luyện đếm và tính toán trong phạm vi 10.',questions:[
+ {prompt:'3 + 2 = ?',options:['4','5','6','7'],correct:1,explain:'Tuyệt vời! 3 cộng 2 bằng 5.'},
+ {prompt:'Số nào lớn hơn 6?',options:['4','5','8','2'],correct:2,explain:'Chính xác! 8 lớn hơn 6.'},
+ {prompt:'Có 7 quả táo, ăn 2 quả. Còn lại mấy quả?',options:['4','5','6','9'],correct:1,explain:'Đúng rồi! 7 trừ 2 bằng 5.'}
+ ]}
+ ],results:[]
+};
+let data=load(),draft=[],editingId=null,current=null,index=0,score=0,answered=false;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(starter)}catch(e){return JSON.parse(JSON.stringify(starter))}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Bộ nhớ trình duyệt đã đầy. Hãy xuất dữ liệu và giảm dung lượng ảnh/âm thanh.');}}
+function tab(id,btn){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='play')refreshLessonSelect();if(id==='admin'){renderLibrary();renderStudents()}if(id==='report'){refreshReportFilter();renderReports()}}
+function refreshLessonSelect(){let s=document.getElementById('lessonSelect');s.innerHTML=data.lessons.map(l=>`<option value="${esc(l.id)}">${esc(l.subject)} · ${esc(l.title)}</option>`).join('');renderLessonInfo()}
+function renderLessonInfo(){let l=data.lessons.find(x=>x.id===document.getElementById('lessonSelect').value);document.getElementById('lessonInfo').textContent=l?`${l.desc||'Cùng khám phá bài học nhé!'} · ${l.questions.length} câu hỏi`:'Chưa có bài học.'}
+function startGame(){let name=document.getElementById('student').value.trim();if(!name){alert('Con hãy nhập họ tên trước khi chơi nhé!');return}let lesson=data.lessons.find(x=>x.id===document.getElementById('lessonSelect').value);if(!lesson||!lesson.questions.length){alert('Bài học chưa có câu hỏi.');return}current=lesson;index=0;score=0;document.getElementById('gameArea').classList.remove('hidden');document.getElementById('gameTitle').textContent=lesson.title;document.getElementById('gameMeta').textContent=`${name} · Lớp ${document.getElementById('className').value||'1D'}`;showQuestion()}
+function showQuestion(){answered=false;let q=current.questions[index];document.getElementById('qCounter').textContent=`Chặng ${index+1}/${current.questions.length}`;document.getElementById('questionText').textContent=q.prompt;let im=document.getElementById('questionImage');if(q.image){im.src=q.image;im.classList.remove('hidden')}else im.classList.add('hidden');document.getElementById('answers').innerHTML=q.options.map((o,i)=>`<button class="answer" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('');document.getElementById('feedback').textContent='';document.getElementById('nextButton').classList.add('hidden');document.getElementById('scoreLabel').textContent=`⭐ ${score}`;document.getElementById('progressBar').style.width=(index/current.questions.length*100)+'%';document.getElementById('audioButton').classList.toggle('hidden',!q.audio)}
+function choose(i){if(answered)return;answered=true;let q=current.questions[index],ok=i===Number(q.correct);if(ok)score++;document.querySelectorAll('#answers button').forEach((b,j)=>{b.disabled=true;if(j===Number(q.correct))b.style.background='#d9f5d4';if(j===i&&!ok)b.style.background='#ffe0d9'});document.getElementById('feedback').textContent=ok?'🌟 '+(q.explain||'Chính xác! Con làm rất tốt!'):'💛 Cố gắng nhé! Đáp án đúng là '+q.options[q.correct]+'.';document.getElementById('scoreLabel').textContent=`⭐ ${score}`;document.getElementById('nextButton').classList.remove('hidden');document.getElementById('nextButton').textContent=index===current.questions.length-1?'Hoàn thành 🌈':'Câu tiếp theo ➜'}
+function nextQuestion(){if(index<current.questions.length-1){index++;showQuestion()}else finishGame()}
+function finishGame(){let name=document.getElementById('student').value.trim();let total=current.questions.length;data.results.push({name,className:document.getElementById('className').value||'1D',lessonId:current.id,lessonTitle:current.title,subject:current.subject,score,total,percent:Math.round(score/total*100),date:new Date().toISOString()});persist();document.getElementById('progressBar').style.width='100%';document.getElementById('qCounter').textContent='Đã hoàn thành';document.getElementById('questionText').textContent=score===total?'🏆 Xuất sắc! Con đã hoàn thành tất cả câu hỏi!':`🌷 Con đã hoàn thành bài học: ${score}/${total} câu đúng.`;document.getElementById('answers').innerHTML='';document.getElementById('audioButton').classList.add('hidden');document.getElementById('feedback').textContent='Cảm ơn con đã tham gia Vườn Tri Thức 1D!';document.getElementById('nextButton').classList.add('hidden')}
+function playAudio(){let q=current.questions[index];if(q.audio){let a=new Audio(q.audio);a.play().catch(()=>alert('Không phát được âm thanh này.'))}}
+function fileData(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+async function addQuestion(){let prompt=document.getElementById('qPrompt').value.trim(),opts=[0,1,2,3].map(i=>document.getElementById('opt'+i).value.trim()).filter(Boolean),correct=Number(document.getElementById('correct').value);if(!prompt||opts.length<2){alert('Nhập câu hỏi và ít nhất hai đáp án nhé.');return}if(correct>=opts.length){alert('Đáp án đúng đang chọn chưa có nội dung.');return}let image=await fileData(document.getElementById('qImage').files[0]),audio=await fileData(document.getElementById('qAudio').files[0]);draft.push({prompt,options:opts,correct,explain:document.getElementById('explain').value.trim(),image,audio});clearQuestionForm();renderDraft()}
+function clearQuestionForm(){['qPrompt','opt0','opt1','opt2','opt3','explain','qImage','qAudio'].forEach(id=>{let el=document.getElementById(id);if(el.type==='file')el.value='';else el.value=''})}
+function renderDraft(){document.getElementById('draftQuestions').innerHTML=`<h4>Câu hỏi đã thêm (${draft.length})</h4>`+draft.map((q,i)=>`<div class="notice" style="margin:7px 0"><b>${i+1}. ${esc(q.prompt)}</b><br>${q.options.map((o,j)=>`${String.fromCharCode(65+j)}. ${esc(o)}${j===q.correct?' ✓':''}`).join(' · ')} <button class="danger" onclick="removeDraft(${i})">Xóa</button></div>`).join('')}
+function removeDraft(i){draft.splice(i,1);renderDraft()}
+function saveLesson(){let title=document.getElementById('lessonTitle').value.trim();if(!title){alert('Hãy đặt tên bài học.');return}if(!draft.length&&!editingId){alert('Hãy thêm ít nhất một câu hỏi.');return}let old=data.lessons.find(x=>x.id===editingId);let lesson={id:editingId||'l'+Date.now(),title,subject:document.getElementById('subject').value,type:document.getElementById('gameType').value,desc:document.getElementById('lessonDesc').value.trim(),questions:draft.length?draft:(old?old.questions:[])};if(old)data.lessons=data.lessons.map(x=>x.id===editingId?lesson:x);else data.lessons.push(lesson);persist();alert('Đã lưu bài học!');resetLessonForm();renderLibrary()}
+function resetLessonForm(){editingId=null;draft=[];['lessonTitle','lessonDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('subject').value='Tiếng Việt';document.getElementById('gameType').value='choice';renderDraft()}
+function editLesson(id){let l=data.lessons.find(x=>x.id===id);if(!l)return;editingId=id;document.getElementById('lessonTitle').value=l.title;document.getElementById('subject').value=l.subject;document.getElementById('gameType').value=l.type;document.getElementById('lessonDesc').value=l.desc||'';draft=JSON.parse(JSON.stringify(l.questions));renderDraft();window.scrollTo({top:document.getElementById('admin').offsetTop,behavior:'smooth'})}
+function deleteLesson(id){if(!confirm('Xóa bài học này?'))return;data.lessons=data.lessons.filter(x=>x.id!==id);persist();renderLibrary()}
+function renderLibrary(){document.getElementById('lessonLibrary').innerHTML='<div class="tablewrap"><table><tr><th>Bài học</th><th>Môn</th><th>Số câu</th><th>Thao tác</th></tr>'+data.lessons.map(l=>`<tr><td>${esc(l.title)}</td><td>${esc(l.subject)}</td><td>${l.questions.length}</td><td><button onclick="editLesson('${l.id}')">Sửa</button> <button class="danger" onclick="deleteLesson('${l.id}')">Xóa</button></td></tr>`).join('')+'</table></div>'}
+function addStudent(){let n=document.getElementById('newStudent').value.trim();if(!n)return;if(!data.students.includes(n))data.students.push(n);document.getElementById('newStudent').value='';persist();renderStudents()}
+function renderStudents(){document.getElementById('studentList').innerHTML=data.students.length?data.students.map((n,i)=>`<span class="pill" style="margin:4px;display:inline-block">${esc(n)} <button class="danger" style="padding:3px 7px" onclick="removeStudent(${i})">×</button></span>`).join(''):'<p class="muted">Chưa có danh sách. Cô có thể thêm từng em hoặc dùng ô tên ở màn hình chơi.</p>'}
+function removeStudent(i){data.students.splice(i,1);persist();renderStudents()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});download(blob,'vuon-tri-thuc-1D-backup.json')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.lessons)||!Array.isArray(x.results))throw Error();if(confirm('Nhập dữ liệu sẽ thay thế dữ liệu hiện tại trên thiết bị. Tiếp tục?')){data={students:x.students||[],lessons:x.lessons,results:x.results};persist();renderLibrary();renderStudents();alert('Đã nhập dữ liệu.')}}catch(err){alert('Tệp sao lưu không hợp lệ.')}e.target.value=''};r.readAsText(f)}
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function refreshReportFilter(){let s=document.getElementById('reportFilter'),v=s.value;s.innerHTML='<option value="">Tất cả bài học</option>'+data.lessons.map(l=>`<option value="${esc(l.id)}">${esc(l.title)}</option>`).join('');s.value=v}
+function renderReports(){let f=document.getElementById('reportFilter').value,rs=data.results.filter(r=>!f||r.lessonId===f),avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.percent,0)/rs.length):0,unique=new Set(rs.map(r=>r.name)).size;document.getElementById('stats').innerHTML=`<div class="stat"><b>${unique}</b><span>Học sinh tham gia</span></div><div class="stat"><b>${rs.length}</b><span>Lượt hoàn thành</span></div><div class="stat"><b>${avg}%</b><span>Tỷ lệ đúng trung bình</span></div><div class="stat"><b>${data.lessons.length}</b><span>Bài học trong kho</span></div>`;document.getElementById('reportTable').innerHTML=rs.length?'<table><tr><th>Học sinh</th><th>Lớp</th><th>Bài học</th><th>Kết quả</th><th>Ngày giờ</th></tr>'+rs.slice().reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.className)}</td><td>${esc(r.lessonTitle)}</td><td><b>${r.score}/${r.total} (${r.percent}%)</b></td><td>${new Date(r.date).toLocaleString('vi-VN')}</td></tr>`).join('')+'</table>':'<p class="muted">Chưa có lượt chơi hoàn thành. Kết quả sẽ xuất hiện tại đây.</p>'}
+function exportCSV(){let rows=[['Học sinh','Lớp','Bài học','Môn','Số câu đúng','Tổng câu','Tỷ lệ đúng','Thời gian'],...data.results.map(r=>[r.name,r.className,r.lessonTitle,r.subject,r.score,r.total,r.percent+'%',new Date(r.date).toLocaleString('vi-VN')])];let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'bao-cao-vuon-tri-thuc-1D.csv')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refreshLessonSelect();renderDraft();
+</script>
+</body></html>
